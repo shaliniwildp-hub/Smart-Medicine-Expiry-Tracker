@@ -1,0 +1,7 @@
+*.class
+medicines.dat
+__pycache__/
+.venv/
+venv/
+.env
+python_project/medicines.json

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Medicine Expiry Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>Smart Medicine Expiry Tracker</h1>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <h3>MENU</h3>
+        <button class="nav-link active" data-page="dashboard">Dashboard</button>
+        <button class="nav-link" data-page="inventory">Medicine Inventory</button>
+        <button class="nav-link" data-page="add">Add Medicine</button>
+    </aside>
+
+    <main class="content">
+
+        <section id="dashboard" class="page active">
+            <h2>Dashboard</h2>
+            <p class="subtitle">Monitor your medicine stock and expiry dates.</p>
+
+            <div class="stats">
+                <div class="stat-card" data-filter="all">
+                    <span>Total Medicines</span>
+                    <strong id="totalMedicines">0</strong>
+                </div>
+                <div class="stat-card" data-filter="stock">
+                    <span>Total Stock</span>
+                    <strong id="totalStock">0</strong>
+                </div>
+                <div class="stat-card expired" data-filter="expired">
+                    <span>Expired</span>
+                    <strong id="expiredMedicines">0</strong>
+                </div>
+                <div class="stat-card expiring" data-filter="expiring">
+                    <span>Expiring Soon</span>
+                    <strong id="expiringMedicines">0</strong>
+                </div>
+                <div class="stat-card safe" data-filter="safe">
+                    <span>Safe Medicines</span>
+                    <strong id="safeMedicines">0</strong>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Medicine Management System</h2>
+                <p>
+                    Manage medicine details, monitor expiry dates,
+                    maintain stock and reduce medicine wastage.
+                </p>
+                <button id="dashboardAddBtn">+ Add New Medicine</button>
+            </div>
+        </section>
+
+        <section id="inventory" class="page">
+            <h2>Medicine Inventory</h2>
+            <p class="subtitle">View and manage your medicine records.</p>
+
+            <div class="toolbar">
+                <input id="searchInput" type="search"
+                       placeholder="Search medicine or category">
+
+                <select id="sortSelect">
+                    <option value="default">Sort By</option>
+                    <option value="name">Medicine Name</option>
+                    <option value="expiry">Expiry Date</option>
+                    <option value="quantity">Quantity</option>
+                </select>
+
+                <button id="refreshBtn" class="secondary">Refresh</button>
+                <button id="addMedicineBtn">+ Add Medicine</button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Medicine Name</th>
+                            <th>Category</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Remaining Days</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="medicineTableBody"></tbody>
+                </table>
+
+                <p id="emptyMessage" class="empty">No medicines found.</p>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- Medicine form -->
+<div class="modal" id="medicineModal">
+    <div class="modal-box">
+        <h2 id="modalTitle">Add Medicine</h2>
+
+        <form id="medicineForm">
+            <input type="hidden" id="medicineId">
+
+            <label>Medicine Name</label>
+            <input type="text" id="medicineName" required>
+
+            <label>Category</label>
+            <input type="text" id="medicineCategory" required>
+
+            <label>Quantity</label>
+            <input type="number" id="medicineQuantity" min="0" required>
+
+            <label>Expiry Date</label>
+            <input type="date" id="medicineExpiry" required>
+
+            <div class="form-actions">
+                <button type="submit">Save Medicine</button>
+                <button type="button" id="cancelBtn" class="secondary">Cancel</button>
+                <button type="button" id="closeModal" class="secondary">Close</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Sell form -->
+<div class="modal" id="sellModal">
+    <div class="modal-box">
+        <h2>Sell Medicine</h2>
+
+        <form id="sellForm">
+            <input type="hidden" id="sellMedicineId">
+
+            <label>Medicine Name</label>
+            <input id="sellMedicineName" readonly>
+
+            <label>Available Quantity</label>
+            <input id="availableQuantity" readonly>
+
+            <label>Quantity to Sell</label>
+            <input type="number" id="sellQuantity" min="1" required>
+
+            <div class="form-actions">
+                <button type="submit">Confirm Sale</button>
+                <button type="button" id="cancelSellBtn" class="secondary">Cancel</button>
+                <button type="button" id="closeSellModal" class="secondary">Close</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<p id="message" class="message" role="status"></p>
+
+<script src="script.js"></script>
+</body>
+</html>
